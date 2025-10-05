@@ -1,0 +1,51 @@
+}
+    });
+    if (jet.x < alphaBot.x + alphaBot.width && jet.x + jet.width > alphaBot.x && jet.y < alphaBot.y + alphaBot.height && jet.y + jet.height > alphaBot.y) {
+      alert('AlphaBot destroyed your jet! Game over.');
+      document.location.reload();
+    }
+  }
+  frameCount++;
+}
+
+function draw() {
+  ctx.fillStyle='#fff';
+  ctx.fillRect(0,0,500,700);
+  // Draw jet
+  ctx.fillStyle = jet.color;
+  ctx.fillRect(jet.x, jet.y, jet.width, jet.height);
+  // Draw Rialo logo on jet
+  ctx.fillStyle = '#000';
+  ctx.font='10px Arial';
+  ctx.fillText('Rialo', jet.x+5, jet.y+25);
+  // Draw bullets
+  ctx.fillStyle = '#ff0000';
+  bullets.forEach(b => ctx.fillRect(b.x, b.y, b.width, b.height));
+  // Draw enemies
+  ctx.fillStyle='#555';
+  enemies.forEach(e => {
+    ctx.fillRect(e.x, e.y, e.width, e.height);
+    ctx.fillText('D', e.x+15, e.y+25);
+  });
+  // Draw AlphaBot
+  if (bossActive && alphaBot) {
+    ctx.fillStyle='#800080';
+    ctx.fillRect(alphaBot.x, alphaBot.y, alphaBot.width, alphaBot.height);
+    ctx.fillText('AB', alphaBot.x+15, alphaBot.y+40);
+    ctx.fillStyle='#000';
+    ctx.font='12px Arial';
+    ctx.fillText('Shields: ' + bossHP, alphaBot.x+5, alphaBot.y+alphaBot.height+15);
+  }
+  ctx.fillStyle='#000';
+  ctx.font='14px Arial';
+  ctx.fillText('Score: ' + score, 10, 20);
+}
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
